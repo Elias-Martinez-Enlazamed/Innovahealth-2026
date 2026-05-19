@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Registro — InnovaHealth 2026 | SOMIB</title>
+<meta name="description" content="Plataforma de registro para InnovaHealth 2026. Innovación en Salud con Inteligencia Artificial. Oaxaca, México · 15-17 Octubre 2026."/>
+<meta property="og:title" content="InnovaHealth 2026 — Registro de Participantes"/>
+<meta property="og:description" content="Inscríbete al evento de innovación en salud con IA más importante del año. Oaxaca, México · Oct 2026."/>
+<meta property="og:type" content="website"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cyan:#00B4D8;--cyan-dark:#0090B0;--cyan-light:#E0F7FC;
+  --yellow:#FFD700;--yellow-dark:#C8A900;
+  --black:#0D0D0D;--dark:#141414;--dark2:#1E1E1E;--dark3:#2A2A2A;
+  --mid:#3A3A3A;--gray:#6B6B6B;--light:#B0B0B0;--white:#FFFFFF;
+  --success:#00C896;--danger:#E83333;
+  --font-d:'Barlow Condensed',sans-serif;
+  --font-b:'Barlow',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--black);color:var(--white);min-height:100vh;}
+
+/* ── NAV ──────────────────────────────── */
+.nav{
+  background:var(--dark);
+  border-bottom:2px solid var(--cyan);
+  padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;position:sticky;top:0;z-index:200;
+}
+.nav-brand{font-family:var(--font-d);font-weight:900;font-size:22px;letter-spacing:1px;color:var(--white);text-decoration:none;}
+.nav-brand span{color:var(--cyan);}
+.nav-tabs{display:flex;gap:2px;}
+.nav-tab{
+  font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+  padding:8px 14px;background:transparent;border:none;border-bottom:3px solid transparent;
+  color:var(--gray);cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:6px;
+}
+.nav-tab:hover{color:var(--white);}
+.nav-tab.active{color:var(--cyan);border-bottom-color:var(--cyan);}
+.nav-tab .ndot{width:6px;height:6px;border-radius:50%;background:var(--yellow);}
+
+/* ── HERO BANNER ──────────────────────── */
+.hero{
+  background:var(--dark);
+  border-bottom:1px solid var(--mid);
+  padding:28px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;
+}
+.hero-title{font-family:var(--font-d);font-weight:900;font-size:42px;letter-spacing:2px;line-height:1;text-transform:uppercase;}
+.hero-title span{color:var(--cyan);}
+.hero-sub{font-size:13px;color:var(--light);letter-spacing:1.5px;text-transform:uppercase;margin-top:6px;}
+.hero-chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.chip{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:5px 12px;border-radius:20px;}
+.chip-cyan{background:rgba(0,180,216,.15);border:1px solid rgba(0,180,216,.4);color:var(--cyan);}
+.chip-yellow{background:rgba(255,215,0,.15);border:1px solid rgba(255,215,0,.4);color:var(--yellow);}
+.chip-green{background:rgba(0,200,150,.15);border:1px solid rgba(0,200,150,.4);color:var(--success);}
+.hero-right{text-align:right;flex-shrink:0;}
+.countdown{background:var(--dark2);border:1px solid var(--mid);border-radius:10px;padding:16px 24px;min-width:200px;}
+.countdown-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-bottom:10px;}
+.countdown-row{display:flex;gap:10px;justify-content:center;}
+.cd-unit{text-align:center;}
+.cd-num{font-family:var(--font-d);font-weight:900;font-size:28px;color:var(--cyan);line-height:1;}
+.cd-lbl{font-size:9px;color:var(--gray);letter-spacing:.5px;text-transform:uppercase;margin-top:2px;}
+.countdown-sep{font-family:var(--font-d);font-size:24px;color:var(--mid);align-self:flex-start;padding-top:2px;}
+
+/* ── MAIN ──────────────────────────────── */
+.main{max-width:900px;margin:0 auto;padding:28px 24px;}
+
+/* ── SECTION HEADER ──────────────────── */
+.sec-header{margin-bottom:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.sec-title{font-family:var(--font-d);font-weight:900;font-size:26px;letter-spacing:1px;text-transform:uppercase;line-height:1;}
+.sec-title span{color:var(--cyan);}
+.sec-sub{font-size:12px;color:var(--light);margin-top:5px;}
+
+/* ── CARDS ─────────────────────────────── */
+.card{background:var(--dark2);border:1px solid var(--mid);border-radius:8px;padding:20px;}
+
+/* ── CONFIG PANEL ──────────────────────── */
+.config-toggle{background:transparent;border:1px solid var(--mid);color:var(--gray);font-size:10px;padding:5px 12px;border-radius:4px;cursor:pointer;font-family:var(--font-b);display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.config-toggle:hover{border-color:var(--cyan);color:var(--cyan);}
+.config-panel{background:var(--dark);border:1px solid var(--cyan);border-radius:8px;padding:16px;margin-bottom:16px;}
+.config-title{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;}
+.config-row{display:flex;gap:8px;}
+.config-note{font-size:11px;color:var(--gray);line-height:1.6;margin-top:8px;}
+.config-note code{color:var(--cyan);background:var(--dark3);padding:1px 5px;border-radius:3px;font-size:10px;}
+.conn-result{font-size:11px;margin-top:8px;display:none;}
+.gs-badge{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:10px;border:1px solid;margin-left:6px;}
+.gs-badge.live{color:var(--success);border-color:rgba(0,200,150,.3);background:rgba(0,200,150,.1);}
+.gs-badge.local{color:var(--yellow);border-color:rgba(255,215,0,.3);background:rgba(255,215,0,.1);}
+
+/* ── FORM ──────────────────────────────── */
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:0;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg.full{grid-column:1/-1;}
+.flabel{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--light);}
+.flabel .req{color:var(--cyan);}
+.finput{background:var(--dark3);border:1px solid var(--mid);border-radius:6px;color:var(--white);font-family:var(--font-b);font-size:13px;padding:9px 12px;outline:none;width:100%;transition:border .15s;}
+.finput:focus{border-color:var(--cyan);}
+.finput option{background:var(--dark3);}
+textarea.finput{resize:vertical;min-height:80px;}
+.fdiv{border:none;border-top:1px solid var(--mid);margin:18px 0;}
+.fsec{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;}
+
+/* ── TRACKS ──────────────────────────────── */
+.tracks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;}
+.trk{background:var(--dark3);border:1px solid var(--mid);border-radius:8px;padding:14px 10px;cursor:pointer;text-align:center;transition:all .15s;}
+.trk:hover{border-color:var(--cyan);}
+.trk.sel{border-color:var(--cyan);background:rgba(0,180,216,.1);}
+.trk-n{font-family:var(--font-d);font-weight:700;font-size:13px;letter-spacing:.5px;color:var(--cyan);text-transform:uppercase;}
+.trk-l{font-size:11px;color:var(--light);margin-top:2px;}
+.trk-t{font-size:10px;color:var(--yellow);margin-top:4px;font-weight:600;}
+
+/* ── BTNS ──────────────────────────────── */
+.btn{font-family:var(--font-d);font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:11px 24px;border-radius:6px;border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;}
+.btn-p{background:var(--cyan);color:var(--black);}
+.btn-p:hover{background:var(--cyan-dark);}
+.btn-p:disabled{background:var(--mid);color:var(--gray);cursor:not-allowed;}
+.btn-o{background:transparent;border:1px solid var(--mid);color:var(--light);}
+.btn-o:hover{border-color:var(--cyan);color:var(--cyan);}
+.btn-sm{font-size:11px;padding:7px 14px;}
+.btn-danger-sm{background:transparent;border:1px solid var(--danger);color:var(--danger);font-size:10px;padding:3px 8px;border-radius:4px;cursor:pointer;font-family:var(--font-b);}
+.btn-danger-sm:hover{background:rgba(232,51,51,.1);}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;}
+
+/* ── ALERT ─────────────────────────────── */
+.alert{border-radius:6px;padding:11px 14px;font-size:12px;margin-bottom:14px;display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.a-success{background:rgba(0,200,150,.12);border:1px solid var(--success);color:var(--success);}
+.a-error{background:rgba(232,51,51,.12);border:1px solid var(--danger);color:var(--danger);}
+.a-info{background:rgba(0,180,216,.12);border:1px solid var(--cyan);color:var(--cyan);}
+
+/* ── PROJECTS ─────────────────────────── */
+.filters{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap;}
+.fchip{font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:5px 14px;border-radius:20px;border:1px solid var(--mid);background:transparent;color:var(--light);cursor:pointer;transition:all .15s;}
+.fchip:hover,.fchip.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,180,216,.08);}
+.fchip.t1.active{border-color:var(--success);color:var(--success);background:rgba(0,200,150,.08);}
+.fchip.t3.active{border-color:var(--yellow);color:var(--yellow);background:rgba(255,215,0,.08);}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pcard{background:var(--dark2);border:1px solid var(--mid);border-radius:8px;padding:16px;transition:border .15s;}
+.pcard:hover{border-color:var(--cyan);}
+.pcard-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.badge{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:4px;}
+.b1{background:rgba(0,200,150,.15);color:var(--success);border:1px solid rgba(0,200,150,.3);}
+.b2{background:rgba(0,180,216,.15);color:var(--cyan);border:1px solid rgba(0,180,216,.3);}
+.b3{background:rgba(255,215,0,.15);color:var(--yellow);border:1px solid rgba(255,215,0,.3);}
+.btrl{font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(255,215,0,.12);color:var(--yellow);border:1px solid rgba(255,215,0,.2);}
+.ptitle{font-family:var(--font-d);font-weight:700;font-size:16px;color:var(--white);margin-bottom:4px;line-height:1.2;}
+.pteam{font-size:11px;color:var(--light);margin-bottom:6px;}
+.pdesc{font-size:12px;color:var(--gray);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.pmeta{margin-top:10px;padding-top:8px;border-top:1px solid var(--dark3);display:flex;gap:10px;flex-wrap:wrap;}
+.pmeta-i{font-size:10px;color:var(--gray);}
+.pmeta-i span{color:var(--light);}
+
+/* ── ADMIN ─────────────────────────────── */
+.admin-wrap{background:var(--dark2);border:1px solid var(--mid);border-radius:8px;max-width:360px;margin:40px auto;padding:32px;text-align:center;}
+.atbl{width:100%;border-collapse:collapse;font-size:12px;}
+.atbl th{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--light);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--mid);text-align:left;background:var(--dark3);}
+.atbl td{padding:9px 10px;border-bottom:1px solid var(--dark3);color:var(--light);vertical-align:top;}
+.atbl tr:hover td{background:var(--dark3);}
+.atbl td:first-child{color:var(--white);font-weight:500;}
+.admin-ctrl{display:flex;gap:8px;margin-bottom:16px;align-items:center;flex-wrap:wrap;}
+
+/* ── STATS ─────────────────────────────── */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;}
+.scard{background:var(--dark2);border:1px solid var(--mid);border-radius:8px;padding:14px;}
+.slabel{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gray);margin-bottom:6px;}
+.sval{font-family:var(--font-d);font-weight:900;font-size:30px;color:var(--white);line-height:1;}
+.sval.c{color:var(--cyan);}
+.sval.y{color:var(--yellow);}
+.sval.g{color:var(--success);}
+.ssub{font-size:10px;color:var(--gray);margin-top:3px;}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.ccard{background:var(--dark2);border:1px solid var(--mid);border-radius:8px;padding:14px;}
+.ctitle{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--light);margin-bottom:12px;}
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.blabel{font-size:10px;color:var(--light);width:90px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.btrack{flex:1;background:var(--dark3);border-radius:3px;height:8px;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .6s ease;}
+.bval{font-size:10px;color:var(--gray);width:20px;text-align:right;flex-shrink:0;}
+
+/* ── STATUS BAR ──────────────────────── */
+.statusbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.gs-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray);}
+.gsdot{width:6px;height:6px;border-radius:50%;}
+
+/* ── SPINNER ─────────────────────────── */
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(0,180,216,.3);border-top-color:var(--cyan);border-radius:50%;animation:sp .7s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.load-row{display:flex;align-items:center;justify-content:center;gap:10px;padding:40px;color:var(--gray);font-size:13px;}
+
+/* ── EMPTY ───────────────────────────── */
+.empty{text-align:center;padding:50px 20px;}
+.empty-title{font-family:var(--font-d);font-size:20px;font-weight:700;color:var(--light);margin-bottom:6px;}
+
+/* ── FOOTER ──────────────────────────── */
+.footer{background:var(--dark);border-top:1px solid var(--mid);padding:20px 24px;text-align:center;margin-top:48px;}
+.footer-text{font-size:11px;color:var(--gray);line-height:1.8;}
+.footer-text strong{color:var(--light);}
+.footer-text a{color:var(--cyan);text-decoration:none;}
+
+/* ── RESPONSIVE ──────────────────────── */
+@media(max-width:640px){
+  .fg2{grid-template-columns:1fr;}
+  .fg.full{grid-column:auto;}
+  .pgrid{grid-template-columns:1fr;}
+  .tracks{grid-template-columns:1fr;}
+  .sgrid{grid-template-columns:1fr 1fr;}
+  .crow{grid-template-columns:1fr;}
+  .hero{flex-direction:column;}
+  .hero-right{text-align:left;}
+  .nav-tabs .nav-tab span:not(.ndot){display:none;}
+  .nav-tabs .nav-tab{padding:8px 10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-brand" href="#">INNOVA<span>HEALTH</span> 2026</a>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="sv('registro')" id="tab-registro">
+      <i class="ti ti-user-plus" style="font-size:14px"></i><span>Registro</span>
+    </button>
+    <button class="nav-tab" onclick="sv('proyectos')" id="tab-proyectos">
+      <i class="ti ti-layout-grid" style="font-size:14px"></i><span>Proyectos</span>
+    </button>
+    <button class="nav-tab" onclick="sv('admin')" id="tab-admin">
+      <i class="ti ti-shield" style="font-size:14px"></i><span>Admin</span>
+      <span class="ndot" id="adot" style="display:none"></span>
+    </button>
+    <button class="nav-tab" onclick="sv('stats')" id="tab-stats">
+      <i class="ti ti-chart-bar" style="font-size:14px"></i><span>Stats</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-title">INNOVA<span>HEALTH</span></div>
+    <div style="font-family:var(--font-d);font-weight:900;font-size:22px;letter-spacing:2px;color:var(--yellow);text-transform:uppercase;">Innovación en Salud con IA</div>
+    <div class="hero-sub">SOMIB · Sociedad Mexicana de Ingeniería Biomédica</div>
+    <div class="hero-chips">
+      <span class="chip chip-cyan"><i class="ti ti-calendar" style="font-size:10px"></i> 15–17 Oct 2026</span>
+      <span class="chip chip-yellow"><i class="ti ti-map-pin" style="font-size:10px"></i> Oaxaca, México</span>
+      <span class="chip chip-green"><i class="ti ti-users" style="font-size:10px"></i> +150 Participantes</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="countdown">
+      <div class="countdown-label">Cierre de inscripciones</div>
+      <div class="countdown-row">
+        <div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">días</div></div>
+        <div class="countdown-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">hrs</div></div>
+        <div class="countdown-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">min</div></div>
+      </div>
+      <div style="margin-top:10px;font-size:10px;color:var(--yellow);text-align:center;letter-spacing:.5px;">30 de Junio 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEWS -->
+<div class="main">
+
+  <!-- ─── REGISTRO ─────────────────────────── -->
+  <div id="v-registro">
+    <div class="sec-header">
+      <div>
+        <div class="sec-title">REGISTRO <span>DE PARTICIPANTES</span></div>
+        <div class="sec-sub">Completa el formulario para inscribir tu equipo · 3 tracks disponibles</div>
+      </div>
+      <button class="config-toggle" onclick="toggleConfig()">
+        <i class="ti ti-settings" style="font-size:11px"></i> Google Sheets
+      </button>
+    </div>
+
+    <!-- Config -->
+    <div class="config-panel" id="config-panel" style="display:none">
+      <div class="config-title"><i class="ti ti-table" style="font-size:12px;margin-right:4px"></i>Conexión con Google Sheets (Apps Script)</div>
+      <div class="config-row">
+        <input class="finput" id="gs-url" type="text" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1">
+        <button class="btn btn-p btn-sm" onclick="saveUrl()"><i class="ti ti-plug" style="font-size:12px"></i> Conectar</button>
+        <button class="btn btn-o btn-sm" onclick="testConn()">Probar</button>
+      </div>
+      <div class="config-note">
+        Pega la URL de tu Web App de Google Apps Script.<br>
+        Sin URL configurada, los datos se guardan en <code>localStorage</code> del navegador.
+      </div>
+      <div class="conn-result" id="conn-result"></div>
+    </div>
+
+    <div id="f-alert"></div>
+
+    <div class="card">
+      <div class="fsec">Selecciona tu Track</div>
+      <div class="tracks">
+        <div class="trk" onclick="selTrack('Track 1 - Ideación','1')" id="tb1">
+          <div class="trk-n">Track 1</div>
+          <div class="trk-l">Ideación</div>
+          <div class="trk-t">TRL 1–2</div>
+        </div>
+        <div class="trk" onclick="selTrack('Track 2 - Prototipo','2')" id="tb2">
+          <div class="trk-n">Track 2</div>
+          <div class="trk-l">Prototipo</div>
+          <div class="trk-t">TRL 3–4</div>
+        </div>
+        <div class="trk" onclick="selTrack('Track 3 - Escalamiento','3')" id="tb3">
+          <div class="trk-n">Track 3</div>
+          <div class="trk-l">Escalamiento</div>
+          <div class="trk-t">TRL 5–7</div>
+        </div>
+      </div>
+
+      <hr class="fdiv">
+      <div class="fsec">Líder / Representante del Equipo</div>
+      <div class="fg2">
+        <div class="fg">
+          <label class="flabel">Nombre completo <span class="req">*</span></label>
+          <input class="finput" id="fn" type="text" placeholder="María García López">
+        </div>
+        <div class="fg">
+          <label class="flabel">Correo electrónico <span class="req">*</span></label>
+          <input class="finput" id="fe" type="email" placeholder="correo@universidad.edu">
+        </div>
+        <div class="fg">
+          <label class="flabel">Institución / Universidad <span class="req">*</span></label>
+          <input class="finput" id="fi" type="text" placeholder="UNAM, TEC Monterrey...">
+        </div>
+        <div class="fg">
+          <label class="flabel">Perfil <span class="req">*</span></label>
+          <select class="finput" id="fp">
+            <option value="">Selecciona...</option>
+            <option>Estudiante de licenciatura</option>
+            <option>Estudiante de posgrado</option>
+            <option>Egresado reciente (hasta 2 años)</option>
+            <option>Profesional de la industria</option>
+          </select>
+        </div>
+      </div>
+
+      <hr class="fdiv">
+      <div class="fsec">Datos del Proyecto</div>
+      <div class="fg2">
+        <div class="fg full">
+          <label class="flabel">Nombre del proyecto <span class="req">*</span></label>
+          <input class="finput" id="fpr" type="text" placeholder="Nombre de tu innovación en salud con IA">
+        </div>
+        <div class="fg full">
+          <label class="flabel">Descripción breve <span class="req">*</span></label>
+          <textarea class="finput" id="fd" placeholder="¿Qué problema resuelve? ¿Cuál es la propuesta de valor? ¿Cómo usa IA?"></textarea>
+        </div>
+        <div class="fg">
+          <label class="flabel">Área de salud <span class="req">*</span></label>
+          <select class="finput" id="fa">
+            <option value="">Selecciona...</option>
+            <option>Diagnóstico y detección</option>
+            <option>Telemedicina / mHealth</option>
+            <option>Dispositivos médicos</option>
+            <option>Salud mental</option>
+            <option>Oncología</option>
+            <option>Rehabilitación</option>
+            <option>Salud preventiva</option>
+            <option>Gestión hospitalaria</option>
+            <option>Otra</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="flabel">Número de integrantes</label>
+          <select class="finput" id="fint">
+            <option>1</option><option>2</option><option>3</option>
+            <option selected>4</option><option>5</option><option>6</option><option>7</option>
+          </select>
+        </div>
+        <div class="fg full">
+          <label class="flabel">Nombres del equipo (separados por coma)</label>
+          <input class="finput" id="feq" type="text" placeholder="Ana Torres, Luis Ramírez, Sofía Mendoza...">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-o" onclick="resetForm()">
+          <i class="ti ti-refresh" style="font-size:13px"></i> Limpiar
+        </button>
+        <button class="btn btn-p" id="btn-sub" onclick="submitForm()">
+          <i class="ti ti-send" style="font-size:13px"></i> Enviar Registro
+        </button>
+      </div>
+    </div>
+
+    <div class="statusbar">
+      <div class="gs-status">
+        <div class="gsdot" id="dot-r" style="background:var(--yellow)"></div>
+        <span id="lbl-r">Iniciando...</span>
+        <span class="gs-badge local" id="mode-badge">local</span>
+      </div>
+      <div style="font-size:10px;color:var(--gray)">Cierre: <strong style="color:var(--light)">30 Jun 2026</strong></div>
+    </div>
+  </div>
+
+  <!-- ─── PROYECTOS ────────────────────────── -->
+  <div id="v-proyectos" style="display:none">
+    <div class="sec-header">
+      <div>
+        <div class="sec-title">PROYECTOS <span>REGISTRADOS</span></div>
+        <div class="sec-sub">Explora los proyectos inscritos a InnovaHealth 2026</div>
+      </div>
+      <button class="btn btn-o btn-sm" onclick="loadData(true)">
+        <i class="ti ti-refresh" style="font-size:12px"></i> Actualizar
+      </button>
+    </div>
+    <div class="filters">
+      <button class="fchip active" onclick="ftrack('all',this)">Todos</button>
+      <button class="fchip t1" onclick="ftrack('Track 1 - Ideación',this)">Track 1 · Ideación</button>
+      <button class="fchip" onclick="ftrack('Track 2 - Prototipo',this)">Track 2 · Prototipo</button>
+      <button class="fchip t3" onclick="ftrack('Track 3 - Escalamiento',this)">Track 3 · Escalamiento</button>
+    </div>
+    <div id="pload" class="load-row"><div class="spin"></div> Cargando proyectos...</div>
+    <div id="pgrid" class="pgrid" style="display:none"></div>
+    <div id="pempty" class="empty" style="display:none">
+      <div style="font-size:36px;opacity:.3;margin-bottom:10px"><i class="ti ti-folders" style="font-size:36px"></i></div>
+      <div class="empty-title">Sin proyectos aún</div>
+      <div style="font-size:12px;color:var(--gray)">Sé el primero en registrar tu proyecto</div>
+    </div>
+  </div>
+
+  <!-- ─── ADMIN ──────────────────────────── -->
+  <div id="v-admin" style="display:none">
+    <div id="alogin">
+      <div class="admin-wrap">
+        <div style="margin-bottom:14px"><i class="ti ti-shield-lock" style="font-size:36px;color:var(--cyan)"></i></div>
+        <div class="sec-title" style="margin-bottom:6px;text-align:center">PANEL <span>ADMIN</span></div>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:18px">Comité de Innovación · SOMIB</div>
+        <input class="finput" id="apass" type="password" placeholder="Contraseña de administrador" style="margin-bottom:12px">
+        <button class="btn btn-p" style="width:100%" onclick="aLogin()">
+          <i class="ti ti-lock-open" style="font-size:13px"></i> Acceder
+        </button>
+        <div id="aerr" style="color:var(--danger);font-size:11px;margin-top:10px;display:none">
+          <i class="ti ti-circle-x" style="font-size:12px"></i> Contraseña incorrecta
+        </div>
+      </div>
+    </div>
+    <div id="apanel" style="display:none">
+      <div class="sec-header">
+        <div>
+          <div class="sec-title">PANEL <span>ADMINISTRATIVO</span></div>
+          <div class="sec-sub">Gestión de registros · InnovaHealth 2026</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-o btn-sm" onclick="exportCSV()">
+            <i class="ti ti-download" style="font-size:12px"></i> CSV
+          </button>
+          <button class="btn btn-o btn-sm" onclick="aLogout()">
+            <i class="ti ti-logout" style="font-size:12px"></i> Salir
+          </button>
+        </div>
+      </div>
+      <div class="admin-ctrl">
+        <input class="finput" id="asearch" type="text" placeholder="Buscar proyecto, nombre, institución..." oninput="renderAdmin()" style="flex:1;min-width:180px">
+        <select class="finput" id="aftrack" style="width:auto;min-width:150px" onchange="renderAdmin()">
+          <option value="">Todos los tracks</option>
+          <option>Track 1 - Ideación</option>
+          <option>Track 2 - Prototipo</option>
+          <option>Track 3 - Escalamiento</option>
+        </select>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="overflow-x:auto">
+          <table class="atbl">
+            <thead>
+              <tr>
+                <th>#</th><th>Proyecto</th><th>Líder</th><th>Track</th>
+                <th>Área</th><th>Institución</th><th>Fecha</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="atbody"></tbody>
+          </table>
+        </div>
+        <div id="aload" class="load-row"><div class="spin"></div> Cargando...</div>
+        <div id="aempty" class="empty" style="display:none;padding:30px">
+          <div class="empty-title">Sin registros</div>
+        </div>
+      </div>
+      <div class="statusbar">
+        <div class="gs-status">
+          <div class="gsdot" id="dot-a" style="background:var(--yellow)"></div>
+          <span id="lbl-a">Cargando...</span>
+          <span class="gs-badge local" id="mode-badge-a">local</span>
+        </div>
+        <button class="btn btn-o btn-sm" onclick="loadData(true)">
+          <i class="ti ti-refresh" style="font-size:11px"></i> Actualizar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── STATS ────────────────────────────── -->
+  <div id="v-stats" style="display:none">
+    <div class="sec-header">
+      <div>
+        <div class="sec-title">ESTADÍSTICAS <span>EN VIVO</span></div>
+        <div class="sec-sub">Métricas de inscripción actualizadas en tiempo real</div>
+      </div>
+      <button class="btn btn-o btn-sm" onclick="loadData(true)">
+        <i class="ti ti-refresh" style="font-size:12px"></i> Actualizar
+      </button>
+    </div>
+    <div class="sgrid">
+      <div class="scard"><div class="slabel">Participantes</div><div class="sval c" id="s-total">—</div><div class="ssub">integrantes totales</div></div>
+      <div class="scard"><div class="slabel">Equipos</div><div class="sval y" id="s-teams">—</div><div class="ssub">proyectos registrados</div></div>
+      <div class="scard"><div class="slabel">Track líder</div><div class="sval" id="s-track" style="font-size:16px;line-height:1.4">—</div></div>
+      <div class="scard"><div class="slabel">Área top</div><div class="sval g" id="s-area" style="font-size:14px;line-height:1.4">—</div></div>
+    </div>
+    <div class="crow">
+      <div class="ccard"><div class="ctitle">Proyectos por track</div><div id="ch-tracks"></div></div>
+      <div class="ccard"><div class="ctitle">Perfil de participantes</div><div id="ch-perfiles"></div></div>
+    </div>
+    <div class="ccard" style="margin-bottom:12px"><div class="ctitle">Áreas de salud</div><div id="ch-areas"></div></div>
+    <div class="statusbar">
+      <div class="gs-status">
+        <div class="gsdot" id="dot-s" style="background:var(--yellow)"></div>
+        <span id="lbl-s">Cargando...</span>
+        <span class="gs-badge local" id="mode-badge-s">local</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-text">
+    <strong>InnovaHealth 2026</strong> · Innovación en Salud con Inteligencia Artificial<br>
+    Organizado por <strong>SOMIB</strong> — Sociedad Mexicana de Ingeniería Biomédica · Comité de Innovación<br>
+    Centro de Convenciones Oaxaca · 15, 16 y 17 de Octubre 2026
+  </div>
+</footer>
+
+<script>
+// ── CONFIG ────────────────────────────────────────────
+const ADMIN_PWD = 'innova2026';
+let GS_URL = localStorage.getItem('ih_gs_url') || '';
+let registros = [];
+let selTrackVal = '';
+let isAdmin = false;
+let activeFilter = 'all';
+let dataLoaded = false;
+
+// ── COUNTDOWN ─────────────────────────────────────────
+function updateCountdown() {
+  const target = new Date('2026-06-30T23:59:59-06:00');
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById('cd-d').textContent = '00';
+    document.getElementById('cd-h').textContent = '00';
+    document.getElementById('cd-m').textContent = '00';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 30000);
+
+// ── GS URL ────────────────────────────────────────────
+function toggleConfig() {
+  const p = document.getElementById('config-panel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+  if (GS_URL) document.getElementById('gs-url').value = GS_URL;
+}
+
+function saveUrl() {
+  const url = document.getElementById('gs-url').value.trim();
+  if (!url) { showConnResult('Pega la URL primero.', 'var(--danger)'); return; }
+  GS_URL = url;
+  localStorage.setItem('ih_gs_url', url);
+  updateModes();
+  dataLoaded = false;
+  testConn();
+}
+
+async function testConn() {
+  if (!GS_URL) { showConnResult('No hay URL configurada.', 'var(--danger)'); return; }
+  showConnResult('Probando conexión...', 'var(--yellow)');
+  try {
+    const res = await fetch(GS_URL + '?action=ping');
+    const data = await res.json();
+    if (data.ok) {
+      showConnResult('✓ Conexión exitosa con Google Sheets', 'var(--success)');
+      setDot('r', 'connected', 'Conectado a Google Sheets');
+    } else {
+      showConnResult('Error: ' + data.error, 'var(--danger)');
+    }
+  } catch(e) {
+    showConnResult('No se pudo conectar. Verifica que la Web App sea pública.', 'var(--danger)');
+  }
+}
+
+function showConnResult(msg, color) {
+  const el = document.getElementById('conn-result');
+  el.style.display = 'block';
+  el.style.color = color;
+  el.textContent = msg;
+}
+
+function updateModes() {
+  const isLive = !!GS_URL;
+  ['mode-badge','mode-badge-a','mode-badge-s'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'gs-badge ' + (isLive ? 'live' : 'local');
+    el.textContent = isLive ? 'Google Sheets' : 'local';
+  });
+}
+
+// ── VIEWS ─────────────────────────────────────────────
+function sv(v) {
+  ['registro','proyectos','admin','stats'].forEach(id => {
+    document.getElementById('v-'+id).style.display = 'none';
+    document.getElementById('tab-'+id).classList.remove('active');
+  });
+  document.getElementById('v-'+v).style.display = 'block';
+  document.getElementById('tab-'+v).classList.add('active');
+  if (v === 'proyectos') renderProjects();
+  if (v === 'admin' && isAdmin) { showAdminPanel(); renderAdmin(); }
+  if (v === 'stats') renderStats();
+}
+
+// ── TRACK ─────────────────────────────────────────────
+function selTrack(t, n) {
+  selTrackVal = t;
+  ['1','2','3'].forEach(x => document.getElementById('tb'+x).classList.remove('sel'));
+  document.getElementById('tb'+n).classList.add('sel');
+}
+
+// ── ALERT ─────────────────────────────────────────────
+function showAlert(msg, type) {
+  const icons = {success:'circle-check',error:'circle-x',info:'info-circle'};
+  document.getElementById('f-alert').innerHTML =
+    `<div class="alert a-${type}"><i class="ti ti-${icons[type]||'info-circle'}" style="font-size:14px;flex-shrink:0;margin-top:1px"></i><span>${msg}</span></div>`;
+  if (type !== 'info') setTimeout(() => { document.getElementById('f-alert').innerHTML = ''; }, 7000);
+}
+
+function resetForm() {
+  ['fn','fe','fi','fpr','fd','feq'].forEach(id => { const e = document.getElementById(id); if(e) e.value = ''; });
+  ['fp','fa'].forEach(id => { const e = document.getElementById(id); if(e) e.value = ''; });
+  document.getElementById('fint').value = '4';
+  selTrackVal = '';
+  ['1','2','3'].forEach(n => document.getElementById('tb'+n).classList.remove('sel'));
+}
+
+// ── SUBMIT ────────────────────────────────────────────
+async function submitForm() {
+  const payload = {
+    track:       selTrackVal,
+    nombre:      (document.getElementById('fn').value||'').trim(),
+    email:       (document.getElementById('fe').value||'').trim(),
+    institucion: (document.getElementById('fi').value||'').trim(),
+    perfil:      (document.getElementById('fp').value||'').trim(),
+    proyecto:    (document.getElementById('fpr').value||'').trim(),
+    descripcion: (document.getElementById('fd').value||'').trim(),
+    area:        (document.getElementById('fa').value||'').trim(),
+    integrantes: document.getElementById('fint').value,
+    equipo:      (document.getElementById('feq').value||'').trim()
+  };
+
+  if (!payload.track) { showAlert('Selecciona un Track antes de continuar.','error'); return; }
+  for (const f of ['nombre','email','institucion','perfil','proyecto','descripcion','area']) {
+    if (!payload[f]) { showAlert('Por favor completa todos los campos obligatorios (*).','error'); return; }
+  }
+  if (!/\S+@\S+\.\S+/.test(payload.email)) { showAlert('Correo electrónico no válido.','error'); return; }
+
+  const btn = document.getElementById('btn-sub');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spin"></div> Enviando...';
+
+  let ok = false, msg = '';
+
+  if (GS_URL) {
+    try {
+      const res = await fetch(GS_URL + '?action=register', { method:'POST', body:JSON.stringify(payload) });
+      const data = await res.json();
+      ok = data.ok;
+      msg = data.ok
+        ? `¡Registro exitoso! ID: <strong>${data.id}</strong>. Revisa tu correo para la confirmación.`
+        : 'Error: ' + (data.error||'Inténtalo de nuevo.');
+    } catch(e) {
+      ok = saveLocal(payload);
+      msg = ok ? `Guardado localmente (sin conexión al servidor). Proyecto: <strong>${payload.proyecto}</strong>` : 'Error al guardar.';
+    }
+  } else {
+    ok = saveLocal(payload);
+    msg = ok
+      ? `¡Registro guardado! Proyecto: <strong>${payload.proyecto}</strong>. Configura Google Sheets para sincronizar.`
+      : 'Error al guardar. Intenta de nuevo.';
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '<i class="ti ti-send" style="font-size:13px"></i> Enviar Registro';
+
+  if (ok) {
+    showAlert(msg, 'success');
+    resetForm();
+    dataLoaded = false;
+    setDot('r', 'connected', GS_URL ? 'Registro en Google Sheets' : 'Guardado localmente');
+  } else {
+    showAlert(msg, 'error');
+    setDot('r', 'error', 'Error al guardar');
+  }
+}
+
+// ── LOCAL STORAGE ─────────────────────────────────────
+function saveLocal(reg) {
+  try {
+    const all = getLocal();
+    reg.id    = 'IH-' + Date.now().toString().slice(-6);
+    reg.fecha = new Date().toLocaleDateString('es-MX');
+    reg.timestamp = new Date().toISOString();
+    all.push(reg);
+    localStorage.setItem('ih_registros', JSON.stringify(all));
+    return true;
+  } catch(e) { return false; }
+}
+
+function getLocal() {
+  try { return JSON.parse(localStorage.getItem('ih_registros')||'[]'); } catch(e) { return []; }
+}
+
+function deleteLocal(idx) {
+  try {
+    const all = getLocal();
+    all.splice(idx, 1);
+    localStorage.setItem('ih_registros', JSON.stringify(all));
+    return true;
+  } catch(e) { return false; }
+}
+
+// ── LOAD DATA ─────────────────────────────────────────
+async function loadData(force=false) {
+  if (dataLoaded && !force) return;
+  setDot('r','pending','Cargando...');
+  setDot('a','pending','Cargando...');
+  setDot('s','pending','Cargando...');
+
+  if (GS_URL) {
+    try {
+      const token = isAdmin ? '&token=innovahealth-admin-2026' : '';
+      const res = await fetch(GS_URL + '?action=getAll' + token);
+      const data = await res.json();
+      if (data.ok) {
+        registros = data.registros.map(r=>({
+          id:          r['ID']||'',
+          nombre:      r['Nombre']||'',
+          email:       r['Email']||'',
+          institucion: r['Institución']||'',
+          perfil:      r['Perfil']||'',
+          proyecto:    r['Proyecto']||'',
+          descripcion: r['Descripción']||'',
+          area:        r['Área de Salud']||'',
+          track:       r['Track']||'',
+          integrantes: r['Integrantes']||1,
+          equipo:      r['Equipo']||'',
+          fecha:       r['Fecha']||''
+        }));
+        const msg = `Google Sheets · ${registros.length} registro(s)`;
+        setDot('r','connected',msg); setDot('a','connected',msg); setDot('s','connected',msg);
+        dataLoaded = true; return;
+      }
+    } catch(e) {}
+  }
+
+  registros = getLocal();
+  const msg = `Local · ${registros.length} registro(s)`;
+  setDot('r','connected',msg); setDot('a','connected',msg); setDot('s','connected',msg);
+  dataLoaded = true;
+}
+
+// ── DOTS ──────────────────────────────────────────────
+function setDot(id, state, msg) {
+  const c = {connected:'var(--success)',error:'var(--danger)',pending:'var(--yellow)'};
+  const dot = document.getElementById('dot-'+id);
+  const lbl = document.getElementById('lbl-'+id);
+  if (dot) dot.style.background = c[state]||c.pending;
+  if (lbl) lbl.textContent = msg||'';
+}
+
+// ── PROJECTS ──────────────────────────────────────────
+function ftrack(t, btn) {
+  activeFilter = t;
+  document.querySelectorAll('.fchip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects();
+}
+
+async function renderProjects() {
+  document.getElementById('pload').style.display='flex';
+  document.getElementById('pgrid').style.display='none';
+  document.getElementById('pempty').style.display='none';
+  await loadData();
+  const rows = activeFilter==='all' ? registros : registros.filter(r=>r.track===activeFilter);
+  document.getElementById('pload').style.display='none';
+  if (!rows.length) { document.getElementById('pempty').style.display='block'; return; }
+  document.getElementById('pgrid').style.display='grid';
+  document.getElementById('pgrid').innerHTML = rows.map(r => {
+    const bc  = r.track.includes('1')?'b1':r.track.includes('2')?'b2':'b3';
+    const bl  = r.track.includes('1')?'IDEACIÓN':r.track.includes('2')?'PROTOTIPO':'ESCALAMIENTO';
+    const trl = r.track.includes('1')?'TRL 1–2':r.track.includes('2')?'TRL 3–4':'TRL 5–7';
+    return `<div class="pcard">
+      <div class="pcard-top">
+        <span class="badge ${bc}">${bl}</span>
+        <span class="btrl">${trl}</span>
+      </div>
+      <div class="ptitle">${r.proyecto}</div>
+      <div class="pteam"><i class="ti ti-user" style="font-size:11px;opacity:.5;margin-right:3px"></i>${r.nombre} · ${r.institucion}</div>
+      <div class="pdesc">${r.descripcion}</div>
+      <div class="pmeta">
+        <div class="pmeta-i"><i class="ti ti-stethoscope" style="font-size:10px;margin-right:2px"></i><span>${r.area}</span></div>
+        <div class="pmeta-i"><i class="ti ti-users" style="font-size:10px;margin-right:2px"></i><span>${r.integrantes} integ.</span></div>
+        <div class="pmeta-i"><i class="ti ti-calendar" style="font-size:10px;margin-right:2px"></i><span>${r.fecha}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── ADMIN ─────────────────────────────────────────────
+function aLogin() {
+  if (document.getElementById('apass').value === ADMIN_PWD) {
+    isAdmin = true;
+    document.getElementById('adot').style.display='inline-block';
+    showAdminPanel(); renderAdmin();
+  } else {
+    document.getElementById('aerr').style.display='block';
+  }
+}
+function aLogout() {
+  isAdmin=false;
+  document.getElementById('adot').style.display='none';
+  document.getElementById('apanel').style.display='none';
+  document.getElementById('alogin').style.display='block';
+  document.getElementById('apass').value='';
+}
+function showAdminPanel() {
+  document.getElementById('alogin').style.display='none';
+  document.getElementById('apanel').style.display='block';
+}
+
+async function renderAdmin() {
+  await loadData();
+  document.getElementById('aload').style.display='none';
+  const search  = (document.getElementById('asearch')||{value:''}).value.toLowerCase();
+  const trackF  = (document.getElementById('aftrack')||{value:''}).value;
+  const rows = registros.filter(r => {
+    const ms = !search || [r.nombre,r.proyecto,r.equipo,r.institucion].join(' ').toLowerCase().includes(search);
+    return ms && (!trackF || r.track===trackF);
+  });
+  if (!rows.length) {
+    document.getElementById('atbody').innerHTML='';
+    document.getElementById('aempty').style.display='block'; return;
+  }
+  document.getElementById('aempty').style.display='none';
+  const bc = r => r.track.includes('1')?'b1':r.track.includes('2')?'b2':'b3';
+  const bl = r => r.track.includes('1')?'Ideación':r.track.includes('2')?'Prototipo':'Escalamiento';
+  document.getElementById('atbody').innerHTML = rows.map((r,i) => `
+    <tr>
+      <td style="color:var(--gray);font-size:10px">${i+1}</td>
+      <td>${r.proyecto}${r.id?`<div style="font-size:9px;color:var(--gray)">${r.id}</div>`:''}</td>
+      <td><div>${r.nombre}</div><div style="font-size:10px;color:var(--gray)">${r.email}</div></td>
+      <td><span class="badge ${bc(r)}" style="font-size:8px">${bl(r)}</span></td>
+      <td style="font-size:10px">${r.area}</td>
+      <td style="font-size:10px">${r.institucion}</td>
+      <td style="font-size:10px;white-space:nowrap">${r.fecha}</td>
+      <td><button class="btn-danger-sm" onclick="delReg(${registros.indexOf(r)},'${r.id||''}')">Eliminar</button></td>
+    </tr>`).join('');
+}
+
+async function delReg(localIdx, gsId) {
+  if (!confirm('¿Eliminar este registro permanentemente?')) return;
+  if (GS_URL && gsId) {
+    try { await fetch(GS_URL + `?action=delete&id=${gsId}&token=innovahealth-admin-2026`); } catch(e) {}
+  } else {
+    deleteLocal(localIdx);
+  }
+  dataLoaded=false;
+  registros = getLocal();
+  renderAdmin();
+}
+
+function exportCSV() {
+  if (!registros.length) { alert('No hay registros para exportar.'); return; }
+  const h = ['ID','Proyecto','Líder','Email','Track','Área','Institución','Perfil','Integrantes','Equipo','Fecha'];
+  const rows = registros.map(r =>
+    [r.id,r.proyecto,r.nombre,r.email,r.track,r.area,r.institucion,r.perfil,r.integrantes,r.equipo,r.fecha]
+    .map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(',')
+  );
+  const csv = [h.join(','),...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download = 'innovahealth2026_registros.csv';
+  a.click();
+}
+
+// ── STATS ─────────────────────────────────────────────
+function bars(id, data, colors) {
+  const max = Math.max(...data.map(d=>d.v), 1);
+  document.getElementById(id).innerHTML = data.map((d,i) => `
+    <div class="brow">
+      <div class="blabel" title="${d.k}">${d.k.length>13?d.k.slice(0,12)+'…':d.k}</div>
+      <div class="btrack"><div class="bfill" style="width:${Math.round(d.v/max*100)}%;background:${Array.isArray(colors)?colors[i%colors.length]:colors}"></div></div>
+      <div class="bval">${d.v}</div>
+    </div>`).join('');
+}
+
+async function renderStats() {
+  await loadData();
+  const total = registros.reduce((s,r)=>s+(parseInt(r.integrantes)||1),0);
+  document.getElementById('s-total').textContent = total;
+  document.getElementById('s-teams').textContent = registros.length;
+  const cb = key => registros.reduce((a,r)=>{ a[r[key]]=(a[r[key]]||0)+1; return a; },{});
+  const tracks=cb('track'), areas=cb('area'), perfiles=cb('perfil');
+  const topT=Object.entries(tracks).sort((a,b)=>b[1]-a[1])[0];
+  const topA=Object.entries(areas).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('s-track').textContent = topT?topT[0].split(' - ')[1]||topT[0]:'—';
+  document.getElementById('s-area').textContent  = topA?topA[0]:'—';
+  bars('ch-tracks',[
+    {k:'Ideación',  v:tracks['Track 1 - Ideación']||0},
+    {k:'Prototipo', v:tracks['Track 2 - Prototipo']||0},
+    {k:'Escalamiento',v:tracks['Track 3 - Escalamiento']||0}
+  ],['#00C896','#00B4D8','#FFD700']);
+  bars('ch-areas',   Object.entries(areas).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>({k,v})).length?Object.entries(areas).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>({k,v})):[{k:'Sin datos',v:0}],'#00B4D8');
+  bars('ch-perfiles',Object.entries(perfiles).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v})).length?Object.entries(perfiles).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v})):[{k:'Sin datos',v:0}],'#00C896');
+}
+
+// ── INIT ──────────────────────────────────────────────
+(async()=>{
+  updateModes();
+  await loadData();
+  const msg = GS_URL
+    ? 'Conectado a Google Sheets'
+    : registros.length > 0
+      ? `Local · ${registros.length} registro(s)`
+      : 'Listo · configura Google Sheets para sincronizar';
+  setDot('r', GS_URL?'connected':'pending', msg);
+})();
+</script>
+</body>
+</html>
